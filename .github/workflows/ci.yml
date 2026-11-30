@@ -1,9 +1,9 @@
 ﻿name: ShopList CI
-
 on:
   push:
     branches:
       - main
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -68,3 +68,6 @@ jobs:
           tags: |
             ${{ env.IMAGE_NAME }}:${{ env.IMAGE_TAG }}
             ${{ env.IMAGE_NAME }}:latest
+
+      - name: Summary
+        run: echo "Pushed $IMAGE_NAME:$IMAGE_TAG" >> "$GITHUB_STEP_SUMMARY"
